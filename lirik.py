@@ -1,11 +1,8 @@
 #!/usr/bin/env python3
-"""Animasi teks ketikan di terminal, tiap baris selesai lanjut ke baris baru."""
 import os
 import sys
 import time
 
-# Isi sendiri: (waktu_mulai, waktu_selesai, teks), dalam detik sejak script dijalankan.
-# Sesuaikan waktunya dengan tempo lagu aslinya.
 LINES = [
     (0.0, 3.0, "JANGANKAN ANHAR!"),
     (3.0, 5.5, "CEWEK TOBRUT PUN KITA GESEK"),
@@ -14,7 +11,7 @@ LINES = [
 
 REVEAL_SECONDS = 1.7   # lama animasi ketik per baris sebelum teks penuh ditahan
 TICK = 0.03            # kehalusan update (detik)
-CURSOR_CHAR = "|"
+CURSOR_CHAR = " "
 BLUE = "\x1b[94m"
 RESET = "\x1b[0m"
 
