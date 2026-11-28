@@ -12,7 +12,7 @@ LINES = [
 
 ]
 
-REVEAL_SECONDS = 1.9   # lama animasi ketik per baris sebelum teks penuh ditahan
+REVEAL_SECONDS = 1.7   # lama animasi ketik per baris sebelum teks penuh ditahan
 TICK = 0.03            # kehalusan update (detik)
 CURSOR_CHAR = "|"
 BLUE = "\x1b[94m"
