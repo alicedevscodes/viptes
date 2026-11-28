@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Animasi teks ketikan di terminal, lanjut animasi hati & kembang api."""
+"""Animasi teks ketikan di terminal, lanjut animasi hati & kembang api emoji."""
+import math
 import os
 import random
 import shutil
@@ -19,15 +20,20 @@ BLUE = "\x1b[94m"
 RESET = "\x1b[0m"
 HIDE_CURSOR = "\x1b[?25l"
 SHOW_CURSOR = "\x1b[?25h"
-HOME = "\x1b[H"
+CLEAR_ALL = "\x1b[2J\x1b[H"
 
-HEART_COLORS = ["\x1b[95m", "\x1b[91m", "\x1b[93m", "\x1b[96m"]
-SPARK_COLORS = ["\x1b[91m", "\x1b[93m", "\x1b[92m", "\x1b[96m", "\x1b[95m", "\x1b[97m"]
+HEART_EMOJIS = ["❤️", "💕", "💖", "💘", "😍"]
+FIREWORK_BURST = "🎆"
+SPARKS = ["✨", "💥", "⭐"]
 
 
 def term_size():
     size = shutil.get_terminal_size(fallback=(80, 24))
-    return size.columns, max(size.lines - 1, 10)
+    return size.columns, max(size.lines - 2, 10)
+
+
+def goto(row, col):
+    sys.stdout.write(f"\x1b[{row};{col}H")
 
 
 def visible_text(start, end, text, t):
@@ -62,74 +68,67 @@ def run_line(start, end, text, start_wall):
     print()
 
 
-def render_grid(grid, width, height):
-    rows = []
-    for y in range(height):
-        row = "".join(grid[y][x] or " " for x in range(width))
-        rows.append(row)
-    sys.stdout.write(HOME + "\n".join(rows))
-    sys.stdout.flush()
-
-
-def play_hearts(duration=3.0, fps=20):
+def play_hearts(duration=3.0, fps=12):
     width, height = term_size()
     hearts = []
     start_wall = time.monotonic()
     while time.monotonic() - start_wall < duration:
-        if random.random() < 0.5:
+        if random.random() < 0.6:
             hearts.append({
-                "x": random.randint(0, width - 1),
-                "y": float(height - 1),
-                "speed": random.uniform(0.4, 1.1),
-                "color": random.choice(HEART_COLORS),
+                "x": random.randint(2, width - 2),
+                "y": float(height),
+                "speed": random.uniform(0.8, 2.0),
+                "emoji": random.choice(HEART_EMOJIS),
             })
-        grid = [[None] * width for _ in range(height)]
+        sys.stdout.write(CLEAR_ALL)
         alive = []
         for h in hearts:
             h["y"] -= h["speed"]
-            if h["y"] >= 0:
-                grid[int(h["y"])][h["x"]] = h["color"] + "\u2665" + RESET
+            if h["y"] >= 1:
+                goto(int(h["y"]), h["x"])
+                sys.stdout.write(h["emoji"])
                 alive.append(h)
         hearts = alive
-        render_grid(grid, width, height)
+        sys.stdout.flush()
         time.sleep(1 / fps)
 
 
-def play_fireworks(duration=4.0, fps=25):
+def play_fireworks(duration=4.0, fps=12):
     width, height = term_size()
-    particles = []
     start_wall = time.monotonic()
     next_launch = 0.0
+    bursts = []
     while time.monotonic() - start_wall < duration:
         now = time.monotonic() - start_wall
         if now >= next_launch:
-            cx = random.randint(width // 4, width * 3 // 4)
-            cy = random.randint(2, height // 2)
-            color = random.choice(SPARK_COLORS)
-            for _ in range(24):
-                angle = random.uniform(0, 6.283)
-                speed = random.uniform(0.3, 1.4)
-                particles.append({
-                    "x": float(cx), "y": float(cy),
-                    "dx": speed * (0.6 - random.random()) * 2,
-                    "dy": speed * (0.6 - random.random()) * 2,
-                    "life": random.uniform(0.8, 1.6),
-                    "color": color,
-                    "char": random.choice(["*", "+", "x", "."]),
-                })
-            next_launch = now + random.uniform(0.5, 1.0)
+            bursts.append({
+                "cx": random.randint(width // 4, width * 3 // 4),
+                "cy": random.randint(3, height // 2),
+                "age": 0.0,
+            })
+            next_launch = now + random.uniform(0.6, 1.1)
 
-        grid = [[None] * width for _ in range(height)]
+        sys.stdout.write(CLEAR_ALL)
         alive = []
-        for p in particles:
-            p["x"] += p["dx"]
-            p["y"] += p["dy"] + 0.05
-            p["life"] -= 1 / fps
-            if p["life"] > 0 and 0 <= int(p["x"]) < width and 0 <= int(p["y"]) < height:
-                grid[int(p["y"])][int(p["x"])] = p["color"] + p["char"] + RESET
-                alive.append(p)
-        particles = alive
-        render_grid(grid, width, height)
+        for b in bursts:
+            b["age"] += 1 / fps
+            radius = b["age"] * 6
+            if radius > 8:
+                continue
+            alive.append(b)
+            if b["age"] < 1 / fps * 2:
+                goto(b["cy"], b["cx"])
+                sys.stdout.write(FIREWORK_BURST)
+            points = 10
+            for i in range(points):
+                angle = (2 * math.pi / points) * i
+                x = int(b["cx"] + radius * math.cos(angle))
+                y = int(b["cy"] + radius * 0.5 * math.sin(angle))
+                if 1 <= x <= width and 1 <= y <= height:
+                    goto(y, x)
+                    sys.stdout.write(random.choice(SPARKS))
+        bursts = alive
+        sys.stdout.flush()
         time.sleep(1 / fps)
 
 
@@ -147,11 +146,9 @@ def main():
             run_line(start, end, text, start_wall)
 
         time.sleep(0.4)
-        os.system("clear")
         play_hearts()
-        os.system("clear")
         play_fireworks()
-        os.system("clear")
+        sys.stdout.write(CLEAR_ALL)
     except KeyboardInterrupt:
         pass
     finally:
