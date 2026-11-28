@@ -12,7 +12,7 @@ LINES = [
     (8.0, 12.0, "baris ketiga di sini"),
 ]
 
-REVEAL_SECONDS = 1.2   # lama animasi ketik per baris sebelum teks penuh ditahan
+REVEAL_SECONDS = 1.8   # lama animasi ketik per baris sebelum teks penuh ditahan
 TICK = 0.03            # kehalusan update (detik)
 CURSOR_CHAR = "|"
 
