@@ -15,7 +15,7 @@ LINES = [
 REVEAL_SECONDS = 1.2   # lama animasi ketik per baris sebelum teks penuh ditahan
 TICK = 0.03            # kehalusan update (detik)
 CURSOR_CHAR = "|"
-BLUE = "\x1b[34m"
+BLUE = "\x1b[94m"
 RESET = "\x1b[0m"
 
 
