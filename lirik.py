@@ -10,10 +10,10 @@ LINES = [
     (0.0, 4.0, "Kamu segalanya"),
     (4.0, 8.0, "Tak terpisah oleh waktu"),
     (8.0, 12.0, "Biarkan bumi menolak ku tetap cinta kamu"),
-    (8.0, 12.0, "Biar mama mu tal suka"),
+    (8.0, 12.0, "Biar mama mu tak suka"),
     (8.0, 12.0, "Papa mu juga melarang"),
     (8.0, 12.0, "Walaudunia menolak ku tal takut"),
-    (8.0, 12.0, "Detap ku katakan lucinta dirimu"),
+    (8.0, 12.0, "Tetap ku katakan lucinta dirimu"),
 ]
 
 REVEAL_SECONDS = 1.2   # lama animasi ketik per baris sebelum teks penuh ditahan
