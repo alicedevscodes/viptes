@@ -7,16 +7,16 @@ import time
 # Isi sendiri: (waktu_mulai, waktu_selesai, teks), dalam detik sejak script dijalankan.
 # Sesuaikan waktunya dengan tempo lagu aslinya.
 LINES = [
-    (0.0, 4.0, "Kamu segalanya"),
-    (4.0, 8.0, "Tak terpisah oleh waktu"),
-    (8.0, 15.0, "Biarkan bumi menolak ku tetap cinta kamu"),
-    (15.0, 17.0, "Biar mama mu tak suka"),
-    (17.0, 19.0, "Papa mu juga melarang"),
-    (19.0, 21.0, "Walaudunia menolak ku tak takut"),
-    (21.0, 25.0, "Tetap ku katakan kucinta dirimu"),
+    (0.0, 3.0, "Kamu segalanya"),
+    (3.0, 5.5, "Tak terpisah oleh waktu"),
+    (5.5, 6.0, "Biarkan bumi menolak ku tetap cinta kamu"),
+    (6.0, 7.0, "Biar mama mu tak suka"),
+    (7.0, 8.0, "Papa mu juga melarang"),
+    (8.0, 10.0, "Walaudunia menolak ku tak takut"),
+    (10.0, 13.0, "Tetap ku katakan kucinta dirimu"),
 ]
 
-REVEAL_SECONDS = 1.2   # lama animasi ketik per baris sebelum teks penuh ditahan
+REVEAL_SECONDS = 1.9   # lama animasi ketik per baris sebelum teks penuh ditahan
 TICK = 0.03            # kehalusan update (detik)
 CURSOR_CHAR = "|"
 BLUE = "\x1b[94m"
