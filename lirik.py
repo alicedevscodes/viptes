@@ -22,9 +22,9 @@ HIDE_CURSOR = "\x1b[?25l"
 SHOW_CURSOR = "\x1b[?25h"
 CLEAR_ALL = "\x1b[2J\x1b[H"
 
-HEART_EMOJIS = ["❤️", "💕", "💖", "💘", "😍"]
-FIREWORK_BURST = "🎆"
-SPARKS = ["✨", "💥", "⭐"]
+HEART_EMOJIS = ["•", "•", "•", "•", "•"]
+FIREWORK_BURST = "•"
+SPARKS = ["•", "•", "•"]
 
 
 def term_size():
